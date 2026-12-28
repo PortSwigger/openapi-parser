@@ -1,123 +1,120 @@
-# openapi-parser
+# OpenAPI Parser
 
-[![Java CI with Gradle](https://github.com/aress31/openapi-parser/actions/workflows/gradle-build.yml/badge.svg)](https://github.com/aress31/openapi-parser/actions/workflows/gradle-build.yml)
-<a href="https://portswigger.net/bappstore/6bf7574b632847faaaa4eb5e42f1757c"><img alt="bapp store" src="https://img.shields.io/badge/BApp-Published-orange.svg"></a>
-<a href="https://www.java.com"><img alt="lang" src="https://img.shields.io/badge/Lang-Java-blue.svg"></a>
-<a href="https://opensource.org/licenses/Apache-2.0"><img alt="license" src="https://img.shields.io/badge/License-Apache%202.0-red.svg"></a>
-<img alt="version" src="https://img.shields.io/badge/Version-2.3-green.svg">
+[![CI](https://github.com/aress31/openapi-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/aress31/openapi-parser/actions/workflows/ci.yml)
+[![BApp Store](https://img.shields.io/badge/BApp_Store-orange)](https://portswigger.net/bappstore/6bf7574b632847faaaa4eb5e42f1757c)
+[![Java 21](https://img.shields.io/badge/Java-21-blue)](#build-from-source)
+[![Apache License 2.0](https://img.shields.io/badge/License-Apache_2.0-green)](LICENSE)
 
-> [!UPDATE]
-> This extension has been updated to use the latest [Burp Montoya Java API](https://portswigger.github.io/burp-extensions-montoya-api/javadoc/burp/api/montoya/package-summary.html). The extension has undergone a complete overhaul to improve both its `UI`/`UX` and performance. These changes ensure that the extension is modern and optimised for use.
+**Explore and test APIs in Burp Suite before you capture any traffic.**
 
-## openapi-parser is a `Burp Suite` extension designed for `OpenAPI`-based `API` testing
+OpenAPI Parser turns **Swagger 2.0**, **OpenAPI 3.0.x** and **OpenAPI 3.1.x** definitions into HTTP requests. Load multiple APIs together and preview each combination of server and supported content type.
 
-> The `OpenAPI` Specification (`OAS`) defines a standard, programming language-agnostic interface description for `REST` `APIs`, which allows both humans and computers to discover and understand the capabilities of a service without requiring access to source code, additional documentation, or inspection of network traffic. When properly defined via `OpenAPI`, a consumer can understand and interact with the remote service with a minimal amount of implementation logic. Similar to what interface descriptions have done for lower-level programming, the `OpenAPI` Specification removes guesswork in calling a service.
->
-> Use cases for machine-readable `API` definition documents include, but are not limited to: interactive documentation; code generation for documentation, clients, and servers; and automation of test cases. `OpenAPI` documents describe an `API`'s services and are represented in either `YAML` or `JSON` formats. These documents may either be produced and served statically or be generated dynamically from an application.
->
-> \- [`OpenAPI` Initiative](https://github.com/OAI/`OpenAPI`-Specification)
+- **Find endpoints** by host, method, content type or regular expression.
+- **Send requests in bulk** to Repeater, Intruder, Comparer, Decoder or Organizer. Add endpoints to scope or the site map, or scan them in Burp Suite Professional.
+- **Automate replacements** in query parameters, form fields, cookies, headers and nested JSON fields.
+- **Track your review** by highlighting rows and exporting selected requests or parameters to CSV.
 
-Performing security assessment of `OpenAPI`-based `APIs` can be a tedious task due to `Burp Suite` (industry standard) lacking native `OpenAPI` parsing capabilities. A solution to this situation, is to use third-party tools (e.g. `SOAP-UI`) or to implement custom scripts (often on a per engagement basis) to handle the parsing of `OpenAPI` documents and integrate/chain the results to `Burp Suite` to use its first class scanning capabilities.
+## Get started
 
-openapi-parser is an `OpenAPI` parser that aims to streamline this entire process by allowing security professionals to use `Burp Suite` as a standalone tool for security assessment of `OpenAPI`-based `APIs`.
+OpenAPI Parser 5.0 requires **Burp Suite 2026.7 or later** (Community Edition or Professional).
 
-## Features
+1. In **Extensions → BApp Store**, install [OpenAPI Parser](https://portswigger.net/bappstore/6bf7574b632847faaaa4eb5e42f1757c). If the store still lists an older version, [build 5.0 from source](#build-from-source).
+2. In **OpenAPI Parser → Parser**, choose **Try a sample** to explore the bundled [Atlas Store API](src/main/resources/examples/store.yaml) offline.
+3. Compare the two `POST /v1/products` rows. One sends JSON and the other sends a URL-encoded form.
+4. Select `POST /v1/orders` and choose **Open in Parameters**. The **Preview Value** for `items[0].quantity` is `2`.
 
-- `OpenAPI` documents can be parsed either from a supplied file or URL. The extension can fetch `OpenAPI` documents directly from a URL using the `Send to Swagger Parser` feature under the `Target -> Site map` context menu.
-- Parse `OpenAPI` documents, formerly known as the `Swagger specification`, fully compliant with `OpenAPI` 2.0/3.0 Specifications (`OAS`).
-- Requests can be directly viewed/edited within the extension prior to sending them to other Burp tools.
-- Requests can be sent to the `Comparer`, `Intruder`, `Organizer`, `Repeater`, `Scanner`, `Site map` and `Scope` Burp tools.
-- Requests matching specific criterias (detailed in the 'Parameters' tab) can be intercepted to automatically match and replace the parsed parameters default values defined in the 'Parameters' tab. This feature allows for fine-tuning of the requests prior to sending them to other Burp tools (e.g., scanner). Edited requests can be viewed within the 'Modified Request (`OpenAPI` Parser)' tab of Burp's message editor.
-- Row highlighting allowing pentesters to highlight "interesting" `API` calls and/or colour code them for reporting purposes.
-- Includes an export to `CSV` feature, allowing users to easily export selected `API` requests in `CSV` format for further analysis or reporting.
-- Supports both `JSON` and `YAML` formats.
+## Load your own API
 
-## Requirements
+| Source | How to import |
+| --- | --- |
+| JSON or YAML file | Choose **Open file…** in **Parser**. |
+| URL or file path | Paste it into the input field and press <kbd>Enter</kbd>. |
+| Burp message | Right-click one or more messages and choose **Extensions → OpenAPI Parser → Send to OpenAPI Parser**. The extension fetches the URL only if there&#8217;s no captured response. |
 
-### 1. System requirements
+The default import shortcut is <kbd>Ctrl</kbd>+<kbd>P</kbd> (<kbd>Cmd</kbd>+<kbd>P</kbd> on macOS). It works in Proxy HTTP history, the site map&#8217;s Contents table, Organizer, Intruder attack results and HTTP message editors.
 
-- Operating System: Compatible with `Linux`, `macOS`, and `Windows` operating systems.
-- Java Development Kit (JDK): `Version 11` or later.
-- Burp Suite Professional or Community Edition: `Version 2023.11.1.3` or later.
+Use **Add document…** to load another API. Select a row to inspect the request, or right-click a selection to send it to a Burp tool. **Add to site map** asks for confirmation before overwriting matching entries and their captured responses.
 
-  > [!IMPORTANT]
-  > Please note that using any version lower than `2023.3.2` may result in a [java.lang.NoSuchMethodError](https://forum.portswigger.net/thread/montoya-api-nosuchmethoderror-275048be). It is crucial to use the specified version or a more recent one to avoid this issue.
+## Authenticate requests
 
-### 2. Build tool
+Since [Burp Suite 2026.12](https://portswigger.net/burp/releases/professional-community-2026-12), Burp&#8217;s [Apply authentication](https://portswigger.net/burp/documentation/desktop/settings/sessions/session-handling-rules#apply-authentication) action supports bearer tokens, API keys, Basic authentication and OAuth 2.0.
 
-- Gradle: `Version 8.5` or later (recommended). The [build.gradle](https://github.com/aress31/openapi-parser/blob/main/lib/build.gradle) file is provided in the project repository.
+### Use a bearer token in Repeater
 
-### 3. Environment variables
+1. Go to **Settings → Sessions → Session handling rules** and click **Add**.
+2. Under **Rule actions**, choose **Add → Apply authentication → Bearer token**. Enter a label, configure the token and click **Save**.
+3. On the **Scope** tab, select only **Repeater** and restrict **URL scope** to your API&#8217;s HTTPS host and path. Click **OK**.
 
-- Set up the `JAVA_HOME` environment variable to point to the `JDK` installation directory.
+Burp adds the token to the `Authorization` header when Repeater sends a matching request, even if it came from outside OpenAPI Parser.
 
-Please ensure that all system requirements, including a compatible version of `Burp Suite`, are met before building and running the project. Note that the project's external dependencies will be automatically managed and installed by `Gradle` during the build process. Adhering to the requirements will help avoid potential issues and reduce the need for opening new issues in the project repository.
+## Automatic replacement
 
-## Installation
+Automatic replacement is **off by default**. In **Parameters**, double-click a blank **Replacement Value** cell, enter a value and choose the tools under **Apply rules in**. Hover over a dash to see why a field is read-only.
 
-### 1. Compilation
+In the sample, open `GET /v1/products` in **Parameters**, set `limit` to `100` and select **Repeater**. The rule changes `limit=25` to `limit=100` on both `GET /v1/products` and `GET /v1/orders`. It leaves `limit=50` alone.
 
-1. Ensure you have [Gradle](https://gradle.org/) installed and configured.
+> [!IMPORTANT]
+> Rules affect matching requests sent by the selected tools, even those created outside OpenAPI Parser. Table filters only change what you see. The preview stays unchanged.
 
-2. Download the `openapi-parser` repository:
+Clear a cell to remove its rule. Adding or removing requests clears all rules.
 
-   ```bash
-   git clone https://github.com/aress31/openapi-parser
-   cd .\openapi-parser\
-   ```
+<details>
+<summary>How matching works</summary>
 
-3. Build the standalone `jar`:
+Rules match the field name or JSON path, location and parameter type. Both checks below are on by default.
 
-   ```bash
-   ./gradlew fatJar
-   ```
+| Check | When enabled | When disabled |
+| --- | --- | --- |
+| **Match preview endpoint** | The server, method, exact path and content type must match a preview. | Rules can apply on **any host** or path. |
+| **Match preview value** | The field must still contain its preview value. | Rules can overwrite changes made by you or another tool. |
 
-### 2. Loading the Extension Into `Burp Suite`
+With only **Match preview value** enabled, any eligible preview value for the field can match.
 
-To install `openapi-parser` in `Burp Suite`, first go to the `Extensions` tab and click on the `Add` button. Then, select the `openapi-parser-all` jar file located in the `.\build\libs` folder to load the extension.
+In JSON, `25` and `"25"` are distinct. Enter strings without quotes and other values as JSON scalars such as `42`, `false` or `null`. Rules skip duplicate keys in the same object.
 
-Alternatively, you can skip the [Compilation](#1-compilation) step entirely and download the extension directly from the [BApp Store](https://portswigger.net/bappstore/6bf7574b632847faaaa4eb5e42f1757c).
+</details>
 
-_Note: The version distributed on the [BApp Store](https://portswigger.net/bappstore/6bf7574b632847faaaa4eb5e42f1757c) might be lagging behind the version available on this repository._
+<details>
+<summary>How preview values are chosen</summary>
 
-## Roadmap
+OpenAPI Parser uses the first available value in the order shown below. The examples use the `limit` query parameter.
 
-- [ ] Beautify the graphical user interface.
-- [ ] Deep parsing of `OpenAPI` schemas to collect all nested parameters along with their example/type.
-- [ ] Code simplification/refactoring.
-  - [x] Use `MyHttpRequest` instead of `RequestWithMetadata`.
-- [x] Enable cells editing to change `API` calls directly from the `GUI`.
-- [ ] Fix the custom request editor tab to work properly with intercepted requests based on the match and replace rulesets.
-- [x] Further optimise the source code.
-- [ ] Implement support for authenticated testing (via user-supplied `API`-keys).
-- [x] Improve the `Param` column by adding parameters type (e.g. `inquery`, `inbody`).
-- [x] Improve the tables and context menus.
-- [x] Increase the extension verbosity (via the bottom panel).
+| Priority | Source | OpenAPI 3.1 YAML snippet | Preview Value |
+| --- | --- | --- | --- |
+| 1 | Parameter example | `example: 50` | `50` |
+| 2 | Schema example | `schema: { type: integer, examples: [20, 40] }` | `20` |
+| 3 | Fixed value | `schema: { type: integer, const: 10 }` | `10` |
+| 4 | Default value | `schema: { type: integer, default: 25 }` | `25` |
+| 5 | First allowed value | `schema: { type: integer, enum: [5, 10, 25] }` | `5` |
+| 6 | Generated placeholder | `schema: { type: integer }` | `0` |
 
-See [TODO](TODO.md) for additional outstanding tasks.
+**Parameter examples take priority over schema examples.** For request bodies, examples on the selected content type take the same priority. Within each source, OpenAPI Parser looks for `example` first, then the first available value in `examples`.
 
-## Project Information
+Here, the preview shows `50` because the parameter provides a named example. Remove the `examples` block and the preview falls back to `20` from the schema.
 
-In July 2016, after posting a request for improvement on the [PortSwigger support forum](https://support.portswigger.net/customer/portal/questions/16358278-swagger-parser-and-wsdler-improvement), I decided to take the initiative and to implement a solution myself.
+```yaml
+name: limit
+in: query
+examples:
+  largePage: { value: 50 }
+schema:
+  type: integer
+  example: 20
+```
 
-The extension is still in development, feedback, comments and contributions are therefore much appreciated.
+</details>
 
-## Sponsor 💖
+## Build from source
 
-If this extension has saved you time and hassle during a security assessment, consider showing some love by sponsoring a cup of coffee ☕ for the developer. It's the fuel that powers development, after all. Just hit that shiny `Sponsor` button at the top of the page or [click here](https://github.com/sponsors/aress31) to contribute and keep the caffeine flowing. 💸
+1. With JDK 21 or 25 installed, run `./gradlew shadowJar` from the repository root (`.\gradlew.bat shadowJar` in PowerShell).
+2. In Burp, open **Extensions → Installed → Add extension**, select `build/libs/openapi-parser-all.jar` and click **Load**.
 
-## Reporting Issues
+## Support
 
-Did you find a bug? Well, don't just let it crawl around! Let's squash it together like a couple of bug whisperers! 🐛💪
+[Ask a question](https://github.com/aress31/openapi-parser/discussions/categories/q-a) · [Report a bug](https://github.com/aress31/openapi-parser/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/aress31/openapi-parser/issues/new?template=feature_request.yml) · [Report a vulnerability privately](https://github.com/aress31/openapi-parser/security/advisories/new)
 
-Please report any issues on the [GitHub issues tracker](https://github.com/aress31/openapi-parser/issues). Together, we'll make this extension as reliable as a cockroach surviving a nuclear apocalypse! 🚀
+---
 
-## Contributing
+Developed by Alexandre Teyar at <img src="src/main/resources/images/aegis-cyber-icon.svg" alt="" width="16" height="16" align="absmiddle"> [Aegis Cyber](https://www.aegiscyber.co.uk/).
 
-Looking to make a splash with your mad coding skills? 💻
-
-Awesome! Contributions are welcome and greatly appreciated. Please submit all PRs on the [GitHub pull requests tracker](https://github.com/aress31/openapi-parser/pulls). Together we can make this extension even more amazing! 🚀
-
-## License
-
-See [LICENSE](LICENSE).
+[Apache License 2.0](LICENSE) · [Sponsor development](https://github.com/sponsors/aress31) · [Rate on the BApp Store](https://portswigger.net/bappstore/6bf7574b632847faaaa4eb5e42f1757c)

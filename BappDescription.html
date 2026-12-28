@@ -1,34 +1,86 @@
-<p>The <a href="https://github.com/AresS31/swurg">OpenAPI Parser</a> extension streamlines the process of assessing web
-  services that use OpenAPI-based APIs. The extension offers the following features (not an exhaustive list):</p>
+<p>
+  Explore an API in Burp Suite before you capture any traffic. OpenAPI Parser
+  generates HTTP requests from OpenAPI and Swagger definitions, with a separate
+  preview for each server and supported content type.
+</p>
+
+<h2>Features</h2>
 <ul>
-  <li>OpenAPI specifications can be parsed from a file or URL. The extension can also fetch OpenAPI specifications
-    directly from a URL using the <em>Send to OpenAPI Parser</em> option in the <em>Target -> Site map</em> context
-    menu.</li>
-  <li>Parse <em>OpenAPI Specification</em>, formerly known as the <em>Swagger Specification</em>, fully compliant with
-    <a href="https://swagger.io/specification/">OpenAPI 2.0/3.0/3.1 Specifications (OAS)</a>.
+  <li>
+    Search multiple APIs by host, HTTP method, content type or regular
+    expression.
   </li>
-  <li>Requests can be directly viewed <b>and</b> edited within the extension before sending them to other Burp tools.
+  <li>
+    Inspect headers and request bodies. Filter parameters by location, parameter
+    type or data type.
   </li>
-  <li>Requests can be sent to the following Burp tools:
-    <ul>
-      <li>Comparer</li>
-      <li>Intruder</li>
-      <li>Organizer</li>
-      <li>Repeater</li>
-      <li>Scanner</li>
-      <li>Scope</li>
-      <li>Site map</li>
-    </ul>
+  <li>
+    Send requests in bulk to Repeater, Intruder, Comparer, Decoder or Organizer.
+    Add endpoints to scope or the site map, or scan them in Burp Suite
+    Professional.
   </li>
-  <li>Requests matching specific criteria (set in the <em>Parameters</em> tab) can be intercepted to automatically
-    replace the parsed parameter values with user-defined values. This feature allows for fine-tuning of the requests
-    before sending them to other Burp's tools (e.g., scanner). Edited requests can be viewed within the <em>Modified
-      Request (OpenAPI Parser)</em> tab of Burp's message editor.</li>
-  <li>Row highlighting allows pentesters to highlight interesting API calls and/or color-code them for
-    screenshotting/reporting purposes.</li>
-  <li>Includes an export to CSV feature, allowing users to easily export selected API requests in CSV format for further
-    analysis or reporting.</li>
-  <li>Supports both <code>JSON</code> and <code>YAML</code> formats.</li>
+  <li>
+    Automatically replace query parameters, form fields, cookies, headers or a
+    single JSON field such as <code>items[0].quantity</code>.
+  </li>
+  <li>Highlight rows and export selected requests or parameters to CSV.</li>
 </ul>
-<p>If you encounter any issues, please raise an issue on the <a href="https://github.com/AresS31/swurg">GitHub project
-    page</a> or contact me personally via <a href="https://www.linkedin.com/in/alexandre-teyar/">LinkedIn</a>.</p>
+
+<h2>Get started</h2>
+<ol>
+  <li>
+    In <strong>Parser</strong>, open a JSON or YAML file, paste a URL or choose
+    <strong>Try a sample</strong>. To reuse a captured response, right-click it
+    in Burp and choose <strong>Send to OpenAPI Parser</strong>.
+  </li>
+  <li>
+    Select a request to preview it. Choose
+    <strong>Open in Parameters</strong> to inspect its fields or set replacement
+    values.
+  </li>
+  <li>
+    Right-click one or more rows in <strong>Parser</strong> to send requests to
+    a Burp tool.
+  </li>
+</ol>
+
+<p>
+  For authenticated requests, use Burp&#8217;s
+  <a
+    href="https://portswigger.net/burp/documentation/desktop/settings/sessions/session-handling-rules#apply-authentication"
+    >Apply authentication</a
+  >
+  session handling action (Burp Suite 2026.12 or later). Limit the rule to the
+  intended tools and API URLs.
+</p>
+
+<h2>Automatic replacement</h2>
+<p>
+  Automatic replacement is <strong>off by default</strong>. Rules affect
+  matching requests from the tools you select, including requests created
+  outside the extension. By default, the endpoint and value must match the
+  preview. Turning off endpoint matching allows rules to apply on any host.
+</p>
+
+<p>
+  To choose the <strong>Preview Value</strong>, OpenAPI Parser checks the
+  parameter or the selected request body content type for <code>example</code>,
+  then for the first available value in <code>examples</code>. If neither
+  provides a value, it repeats those checks on the schema. It then tries
+  <code>const</code>, <code>default</code> and the first <code>enum</code> value
+  in that order before generating a placeholder.
+</p>
+
+<h2>Requirements</h2>
+<p>
+  Requires Burp Suite 2026.7 or later (Community Edition or Professional).
+  Supports Swagger 2.0, OpenAPI 3.0.x and OpenAPI 3.1.x in JSON or YAML.
+</p>
+
+<p>
+  <a href="https://github.com/aress31/openapi-parser">Project on GitHub</a>
+  &middot;
+  <a href="https://github.com/aress31/openapi-parser/issues/new/choose"
+    >Report an issue</a
+  >
+</p>
